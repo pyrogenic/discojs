@@ -172,7 +172,8 @@ export class MarketPlace {
    * @link https://www.discogs.com/developers#page:marketplace,header:marketplace-new-listing
    */
   async createListing(this: Discojs, options: ListingOptions) {
-    return this.fetcher.schedule<CreateListingResponse>('/marketplace/listings/', {}, HTTPVerbsEnum.POST, options)
+    // No trailing slash: Discogs 404s `POST /marketplace/listings/`.
+    return this.fetcher.schedule<CreateListingResponse>('/marketplace/listings', {}, HTTPVerbsEnum.POST, options)
   }
 
   /**
